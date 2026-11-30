@@ -59,6 +59,10 @@ h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
 .legend{display:flex;gap:14px;font-size:.85rem;color:var(--muted);margin:-6px 0 14px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 .legend .b i{background:var(--bia)} .legend .x i{background:var(--xc)}
+.foldbtn{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0 6px 0 0;line-height:1;min-width:20px}
+.foldbtn:focus-visible,.foldrow:focus-visible{outline:2px solid var(--xc);outline-offset:2px}
+.foldrow{display:block;width:100%;text-align:left;border:0;border-bottom:1px dashed var(--line);background:none;color:var(--muted);font:inherit;font-size:.88rem;padding:9px 0;cursor:pointer}
+.foldrow:hover,.foldbtn:hover{color:var(--ink)}
 footer{margin-top:28px;color:var(--muted);font-size:.8rem}
 footer p{margin:0 0 8px}
 footer a{color:var(--xc)}
@@ -76,6 +80,7 @@ footer a{color:var(--xc)}
     <button class="chip" data-k="type" data-v="wc" aria-pressed="false">Bara världscup</button>
     <button class="chip" data-k="type" data-v="ch" aria-pressed="false">Bara mästerskap</button>
     <button class="chip" id="past" aria-pressed="false">Visa alla avslutade</button>
+    <button class="chip" id="fold" aria-pressed="false">Fäll ihop avslutade</button>
   </div>
   <div class="legend"><span class="b"><i></i>Skidskytte</span><span class="x"><i></i>Längdskidor</span></div>
 
@@ -142,7 +147,8 @@ function rel(d){var diff=Math.round((new Date(d+"T12:00:00")-new Date(NOW.date+"
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
 // ---- Rendering ----
-var st={sport:"all",type:null,past:false};
+var st={sport:"all",type:null,past:false,fold:false,folded:{}};
+function isFolded(k){return k in st.folded?st.folded[k]:st.fold}
 function render(){
   NOW=clock();
   var evs=EVENTS.filter(function(e){
@@ -160,13 +166,20 @@ function render(){
   evs.forEach(function(e){var l=days[days.length-1];if(!l||l.d!==e.d){l={d:e.d,evs:[]};days.push(l)}l.evs.push(e)});
   var out="",dividerDone=false;
   days.forEach(function(day,i){
-    var allOver=day.evs.every(isOver);
+    var overCount=day.evs.filter(isOver).length, allOver=overCount===day.evs.length;
     if(!allOver&&!dividerDone&&i>0){out+='<div class="divider">Kommande</div>'}
     if(!allOver)dividerDone=true;
-    out+='<section class="day"><div class="dayhead'+(day.d===NOW.date?" today":"")+(allOver?" pastday":"")+
-      '"><span class="d">'+dstr(day.d)+'</span><span class="rel">'+rel(day.d)+'</span></div>';
+    var key=day.d, folded=overCount>0&&isFolded(key);
+    out+='<section class="day"><div class="dayhead'+(day.d===NOW.date?" today":"")+(allOver?" pastday":"")+'">'+
+      (allOver?'<button class="foldbtn" data-key="'+key+'" aria-expanded="'+(!folded)+'" aria-label="'+(folded?"Visa":"Fäll ihop")+' avslutade lopp, '+dstr(day.d)+'">'+(folded?"▸":"▾")+'</button>':'')+
+      '<span class="d">'+dstr(day.d)+'</span><span class="rel">'+rel(day.d)+'</span>'+
+      (allOver&&folded?'<span class="rel">· '+day.evs.length+' lopp</span>':'')+'</div>';
+    if(!allOver&&overCount){ // today is partly finished: toggle for the finished part only
+      out+='<button class="foldrow" data-key="'+key+'" aria-expanded="'+(!folded)+'">'+(folded?"▸ Visa "+overCount+" avslutade lopp":"▾ Fäll ihop "+overCount+" avslutade lopp")+'</button>';
+    }
     day.evs.forEach(function(e){
       var over=isOver(e);
+      if(folded&&over)return;
       out+='<div class="ev '+e.s+(over?" over":"")+'"><div class="time">'+(e.t||"–")+'</div><div class="bar"></div><div>'+
         '<div class="title">'+esc(e.n)+'</div><div class="meta"><span class="tag '+e.s+'">'+SPORT_NAME[e.s]+'</span>'+
         (over?'<span class="tag done">✓ Avslutad</span>':'')+'<span>'+esc(e.w)+'</span>'+
@@ -182,6 +195,7 @@ function render(){
 document.getElementById("f").addEventListener("click",function(ev){
   var b=ev.target.closest(".chip");if(!b)return;
   if(b.id==="past"){st.past=!st.past;b.setAttribute("aria-pressed",st.past)}
+  else if(b.id==="fold"){st.fold=!st.fold;st.folded={};b.setAttribute("aria-pressed",st.fold)}
   else if(b.dataset.k==="sport"){st.sport=b.dataset.v;
     document.querySelectorAll('[data-k="sport"]').forEach(function(x){x.setAttribute("aria-pressed",x===b)})}
   else{var on=b.getAttribute("aria-pressed")==="true";
@@ -190,6 +204,11 @@ document.getElementById("f").addEventListener("click",function(ev){
   render();
 });
 
+document.getElementById("list").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-key]");if(!b)return;
+  var k=b.getAttribute("data-key");st.folded[k]=!isFolded(k);render();
+  var n=document.querySelector('[data-key="'+k+'"]');if(n)n.focus(); // keep keyboard focus after the redraw
+});
 document.getElementById("upd").textContent=window.UPDATED;
 var notes=window.RACE_NOTES||{};
 document.getElementById("notes").innerHTML=["biathlon","xc"].filter(function(k){return notes[k]}).map(function(k){
