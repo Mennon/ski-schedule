@@ -2,148 +2,201 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skidkalendern 2026/27</title>
 <style>
-  /* Cold winter palette: icy backgrounds, deep navy accent. Biathlon = warm ember, cross-country = ice blue. */
-  :root{--bg:#eaf2f8;--bg2:#dbe9f4;--card:#ffffff;--text:#0b1f33;--muted:#4f647a;--line:#cfdeea;--bia:#c2410c;--xc:#0369a1;--accent:#12355b;--accent-ink:#ffffff;--warn:#a16207;--shadow:0 1px 2px rgba(11,31,51,.06),0 4px 14px rgba(11,31,51,.06)}
-  @media (prefers-color-scheme:dark){:root{--bg:#07111b;--bg2:#0c1b2b;--card:#0f2033;--text:#e6f1fa;--muted:#8fa6bb;--line:#1d3550;--bia:#ff8f5e;--xc:#5cc8ff;--accent:#38bdf8;--accent-ink:#04202f;--warn:#fbbf24;--shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35)}}
-  *{box-sizing:border-box}
-  body{margin:0;background:linear-gradient(180deg,var(--bg2) 0,var(--bg) 260px) no-repeat,var(--bg);color:var(--text);font:16px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
-  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
-  h1{margin:0 0 4px;font-size:1.7rem;letter-spacing:-.01em}
-  .sub{color:var(--muted);margin:0 0 18px;font-size:.92rem}
-  .next{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:var(--shadow)}
-  .next small{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
-  .next .t{font-size:1.15rem;font-weight:650;margin-top:2px}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center}
-  button.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 13px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
-  button.chip:hover{border-color:var(--accent)}
-  button.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  button.chip:focus-visible,.races summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
-  h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:24px 0 8px}
-  .ev{display:grid;grid-template-columns:150px 1fr auto;gap:4px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bia);border-radius:12px;padding:10px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
-  .ev.xc{border-left-color:var(--xc)}
-  .ev.past{opacity:.55}
-  .ev.live{outline:2px solid var(--accent);outline-offset:0}
-  .date{font-weight:650;font-variant-numeric:tabular-nums}
-  .wd{font-weight:400;color:var(--muted);font-size:.85em}
-  .races li .wd{min-width:34px}
-  .name{font-weight:650}
-  .place{color:var(--muted);font-size:.9rem}
-  .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
-  .tag{font-size:.72rem;border-radius:6px;padding:2px 7px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-  .tag.bia{color:var(--bia);border-color:var(--bia)}.tag.xc{color:var(--xc);border-color:var(--xc)}
-  .tag.live{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-  .races{grid-column:1/-1}.races summary{cursor:pointer;color:var(--xc);font-size:.85rem;font-weight:600}.ev:not(.xc) .races summary{color:var(--bia)}
-  .races ul{list-style:none;margin:6px 0 0;padding:0;font-size:.88rem}.races li{display:flex;gap:10px;padding:3px 0;border-top:1px solid var(--line)}.races li b{min-width:62px;font-variant-numeric:tabular-nums}.races li b.tm{min-width:44px;color:var(--xc)}.ev:not(.xc) .races li b.tm{color:var(--bia)}.races li.pastr{opacity:.5}.races .rn{color:var(--muted);font-size:.78rem;margin-top:4px}
-  .warn{grid-column:1/-1;color:var(--warn);font-size:.82rem}
-  .empty{color:var(--muted);padding:20px 0}
-  footer{margin-top:28px;color:var(--muted);font-size:.8rem}
-  footer a{color:var(--xc)}
-  @media(max-width:560px){.ev{grid-template-columns:1fr}.tags{justify-content:flex-start}}
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#14202b; --muted:#5d6b78; --line:#d9e1e7;
+  --bia:#c2410c; --bia-bg:#fdeee4; --xc:#0b6e8a; --xc-bg:#e2f2f7; --now:#14202b; --warn:#a16207;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f161c; --surface:#17212a; --ink:#e8eef2; --muted:#93a3b0; --line:#2a3946;
+    --bia:#fb9a62; --bia-bg:#3a2417; --xc:#6cc6e0; --xc-bg:#13313c; --now:#e8eef2; --warn:#fbbf24;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f161c; --surface:#17212a; --ink:#e8eef2; --muted:#93a3b0; --line:#2a3946;
+  --bia:#fb9a62; --bia-bg:#3a2417; --xc:#6cc6e0; --xc-bg:#13313c; --now:#e8eef2; --warn:#fbbf24;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 13px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--xc);outline-offset:2px}
+.day{margin-bottom:22px}
+.dayhead{display:flex;align-items:baseline;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:2;border-bottom:2px solid var(--ink)}
+.dayhead .d{font-weight:700;font-size:1.05rem}
+.dayhead .rel{color:var(--muted);font-size:.85rem}
+.dayhead.today .d::after{content:"Idag";margin-left:8px;font-size:.75rem;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:600}
+.ev{display:grid;grid-template-columns:56px 6px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:stretch}
+.time{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem;padding-top:1px}
+.bar{border-radius:3px}
+.ev.bia .bar{background:var(--bia)} .ev.xc .bar{background:var(--xc)}
+.title{font-weight:600}
+.meta{color:var(--muted);font-size:.88rem;margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.tag{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px}
+.tag.bia{background:var(--bia-bg);color:var(--bia)} .tag.xc{background:var(--xc-bg);color:var(--xc)}
+.tag.ch{border:1px solid var(--line);color:var(--muted);font-weight:500}
+.unclear{color:var(--warn);font-weight:600}
+.ev.over .bar{background:repeating-linear-gradient(135deg,var(--line) 0 4px,transparent 4px 8px);border:1px solid var(--line)}
+.ev.over .time,.ev.over .title{color:var(--muted)}
+.ev.over .time{font-weight:500}
+.ev.over .tag.bia,.ev.over .tag.xc{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.tag.done{background:var(--line);color:var(--muted);font-weight:600}
+.dayhead.pastday{border-bottom:2px dashed var(--line)}
+.dayhead.pastday .d{color:var(--muted)}
+.divider{display:flex;align-items:center;gap:12px;margin:6px 0 18px;color:var(--ink);font-weight:700;font-size:.85rem}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:var(--ink)}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+.legend{display:flex;gap:14px;font-size:.85rem;color:var(--muted);margin:-6px 0 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.legend .b i{background:var(--bia)} .legend .x i{background:var(--xc)}
+footer{margin-top:28px;color:var(--muted);font-size:.8rem}
+footer p{margin:0 0 8px}
+footer a{color:var(--xc)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Skidkalendern 2026/27</h1>
-  <p class="sub">Världscupen i skidskytte och längdskidor samt mästerskap. Svensk tid (datum).</p>
+  <p class="sub">Alla tävlingar i den ordning du ser dem. Senaste tre avslutade tävlingsdagarna visas överst för omtittning. Svensk tid.</p>
 
-  <div class="next" id="next"></div>
-
-  <div class="filters" id="filters">
+  <div class="filters" id="f">
     <button class="chip" data-k="sport" data-v="all" aria-pressed="true">Alla sporter</button>
-    <button class="chip" data-k="sport" data-v="biathlon" aria-pressed="false">Skidskytte</button>
+    <button class="chip" data-k="sport" data-v="bia" aria-pressed="false">Skidskytte</button>
     <button class="chip" data-k="sport" data-v="xc" aria-pressed="false">Längdskidor</button>
-    <span class="sep"></span>
-    <button class="chip" data-k="type" data-v="all" aria-pressed="true">Alla typer</button>
-    <button class="chip" data-k="type" data-v="wc" aria-pressed="false">Världscup</button>
-    <button class="chip" data-k="type" data-v="champ" aria-pressed="false">Mästerskap</button>
-    <span class="sep"></span>
-    <button class="chip" id="past" aria-pressed="false">Visa avslutade</button>
+    <button class="chip" data-k="type" data-v="wc" aria-pressed="false">Bara världscup</button>
+    <button class="chip" data-k="type" data-v="ch" aria-pressed="false">Bara mästerskap</button>
+    <button class="chip" id="past" aria-pressed="false">Visa alla avslutade</button>
   </div>
+  <div class="legend"><span class="b"><i></i>Skidskytte</span><span class="x"><i></i>Längdskidor</span></div>
 
   <div id="list"></div>
+
   <footer>
-    Datumen är sammanställda från Wikipedia och FasterSkier/ProXC och kan ändras – kontrollera mot
+    <p>Datumen är sammanställda från Wikipedia och FasterSkier/ProXC och kan ändras – kontrollera mot
     <a href="https://www.biathlonworld.com/calendar">IBU</a> och <a href="https://www.fis-ski.com/DB/cross-country/calendar-results.html">FIS</a>.
-    Uppdaterad <span id="upd"></span>. Tävlingar markerade med ⚠ har oklara datum.
+    Uppdaterad <span id="upd"></span>. Lopp markerade med ⚠ har oklara datum.</p>
+    <div id="notes"></div>
   </footer>
 </div>
+
 <script src="data.js"></script>
 <script>
-const SPORT = {biathlon:"Skidskytte", xc:"Längdskidor"};
-const TYPE = {wc:"Världscup", champ:"Mästerskap"};
-const state = {sport:"all", type:"all", past:false};
-const MON = ["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
-const MONTH = ["Januari","Februari","Mars","April","Maj","Juni","Juli","Augusti","September","Oktober","November","December"];
-const d = s => { const [y,m,dd] = s.split("-").map(Number); return new Date(y, m-1, dd); };
-const today = (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
-const DAY = 864e5;
-const fmt = (a,b) => { const x=d(a), y=d(b);
-  if (a===b) return `${x.getDate()} ${MON[x.getMonth()]}`;
-  return x.getMonth()===y.getMonth() ? `${x.getDate()}–${y.getDate()} ${MON[y.getMonth()]}` : `${x.getDate()} ${MON[x.getMonth()]} – ${y.getDate()} ${MON[y.getMonth()]}`; };
-const WD = ["sön","mån","tis","ons","tors","fre","lör"];
-const wd = (a,b) => a===b ? WD[d(a).getDay()] : `${WD[d(a).getDay()]}–${WD[d(b).getDay()]}`;
-const status = e => d(e.end) < today ? "past" : d(e.start) <= today ? "live" : "future";
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const when = e => { const s=status(e);
-  if (s==="live") return "Pågår nu";
-  const n = Math.round((d(e.start)-today)/DAY); return n===1 ? "Imorgon" : `Om ${n} dagar`; };
+(function(){
+// ---- Adapter: existing data.js (EVENTS + RACES) -> flat list of races {d,t,s,ty,n,w,unclear,note} ----
+var SPORT_MAP={biathlon:"bia",xc:"xc"}, TYPE_MAP={wc:"wc",champ:"ch"};
+var SPORT_NAME={bia:"Skidskytte",xc:"Längdskidor"};
+var wd=["söndag","måndag","tisdag","onsdag","torsdag","fredag","lördag"];
+var mo=["januari","februari","mars","april","maj","juni","juli","augusti","september","oktober","november","december"];
 
-const events = window.EVENTS.slice().sort((a,b) => d(a.start)-d(b.start) || d(a.end)-d(b.end));
-
-function renderNext(){
-  const el = document.getElementById("next");
-  const up = events.filter(e => status(e)!=="past");
-  if (!up.length){ el.innerHTML = "<small>Nästa tävling</small><div class='t'>Säsongen är slut</div>"; return; }
-  const live = up.filter(e => status(e)==="live");
-  const nxt = up.find(e => status(e)==="future");
-  const row = e => `<div class="t">${esc(e.name)} – ${esc(e.place)} <span class="place">(${SPORT[e.sport]}, ${fmt(e.start,e.end)} · ${when(e)})</span></div>`;
-  el.innerHTML = (live.length ? "<small>Pågår just nu</small>" + live.map(row).join("") : "")
-               + (nxt ? `<small${live.length?' style="display:block;margin-top:8px"':''}>Nästa tävling</small>` + row(nxt) : "");
+function pad(t){var m=/^(\d{1,2})[.:](\d{2})$/.exec(t||"");return m?(m[1].length<2?"0":"")+m[1]+":"+m[2]:""}
+function label(e){
+  var m=/^Världscup (\d+)\s*(\(.*\))?$/.exec(e.name);
+  if(m)return "VC #"+m[1]+" "+e.place+(m[2]?" "+m[2]:"");
+  return e.name+(/\//.test(e.place)?"":" "+e.place);
 }
-
-function racesHtml(e, open){
-  const r = (window.RACES||{})[e.sport+"|"+e.start]; if (!r) return "";
-  const li = r.slice().sort((x,y)=> x[0]<y[0]?-1: x[0]>y[0]?1 : (x[1]||"").padStart(5,"0")<(y[1]||"").padStart(5,"0")?-1:1).map(([dt,tm,t]) => `<li class="${d(dt)<today?"pastr":""}"><b>${fmt(dt,dt)}</b><span class="wd">${wd(dt,dt)}</span><b class="tm">${tm?esc(tm.replace(".",":")):""}</b><span>${esc(t)}</span></li>`).join("");
-  return `<details class="races"${open?" open":""}><summary>${r.length} lopp</summary><ul>${li}</ul><div class="rn">${esc((window.RACE_NOTES||{})[e.sport]||"")}</div></details>`;
+// "H 20 km distans" -> "20 km distans, herrar"; "… kval D+H" -> "… kval, damer och herrar"
+function tidy(t){
+  var m,g={D:"damer",H:"herrar"};
+  if((m=/^(Etapp \d+, [^:]+): (D|H) (.+)$/.exec(t)))return m[1]+": "+m[3]+", "+g[m[2]];
+  if((m=/^(D|H) (.+)$/.exec(t)))return m[2]+", "+g[m[1]];
+  return t.replace(/ D\+H$/,", damer och herrar").replace(/ H \+ D$/,", herrar och damer")
+          .replace(/ D$/,", damer").replace(/ H$/,", herrar");
 }
+function range(a,b){var x=new Date(a+"T12:00:00"),y=new Date(b+"T12:00:00");
+  return x.getDate()+" "+mo[x.getMonth()]+" – "+y.getDate()+" "+mo[y.getMonth()]}
 
+var EVENTS=[];
+window.EVENTS.forEach(function(e){
+  var races=(window.RACES||{})[e.sport+"|"+e.start];
+  var base={s:SPORT_MAP[e.sport],ty:TYPE_MAP[e.type],w:label(e),unclear:e.confirmed===false,note:e.note||""};
+  function add(extra){var o={};for(var k in base)o[k]=base[k];for(var j in extra)o[j]=extra[j];EVENTS.push(o)}
+  if(races&&races.length)races.forEach(function(r){add({d:r[0],t:pad(r[1]),n:tidy(r[2])})});
+  else add({d:e.start,t:"",n:"Tävlingsperiod "+range(e.start,e.end)});  // program not known yet: show the period, don't invent races
+});
+
+// ---- Time handling (Europe/Stockholm) ----
+var fmtNow=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+function clock(){var p={};fmtNow.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+  return {date:p.year+"-"+p.month+"-"+p.day,min:(+p.hour)*60+(+p.minute)}}
+var NOW=clock(), DURATION=120; // assumed length in minutes, no end times in the data
+function mins(t){var p=t.split(":");return (+p[0])*60+(+p[1])}
+function isOver(e){
+  if(e.d<NOW.date)return true;
+  if(e.d>NOW.date||!e.t)return false;       // no known time: counts as finished when the day is over
+  return mins(e.t)+DURATION<=NOW.min;
+}
+function dstr(d){var x=new Date(d+"T12:00:00");return wd[x.getDay()]+" "+x.getDate()+" "+mo[x.getMonth()]}
+function rel(d){var diff=Math.round((new Date(d+"T12:00:00")-new Date(NOW.date+"T12:00:00"))/864e5);
+  if(diff===0)return"";if(diff===1)return"imorgon";if(diff===-1)return"igår";
+  return diff>0?"om "+diff+" dagar":Math.abs(diff)+" dagar sedan"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+// ---- Rendering ----
+var st={sport:"all",type:null,past:false};
 function render(){
-  const list = events.filter(e => (state.sport==="all"||e.sport===state.sport) && (state.type==="all"||e.type===state.type) && (state.past || status(e)!=="past"));
-  const root = document.getElementById("list");
-  if (!list.length){ root.innerHTML = "<div class='empty'>Inga tävlingar att visa.</div>"; return; }
-  let html="", cur="";
-  // Expand every competition running today; if none is, expand the next upcoming one in the current view
-  const live = list.filter(e => status(e)==="live");
-  const expanded = new Set(live.length ? live : list.filter(e => status(e)==="future").slice(0,1));
-  for (const e of list){
-    const s = d(e.start), key = `${MONTH[s.getMonth()]} ${s.getFullYear()}`;
-    if (key!==cur){ html += `<h2>${key}</h2>`; cur=key; }
-    const st = status(e);
-    html += `<div class="ev ${e.sport} ${st}">
-      <div class="date">${fmt(e.start,e.end)} <span class="wd">${wd(e.start,e.end)}</span></div>
-      <div><div class="name">${esc(e.name)}${e.confirmed===false?" ⚠":""}</div><div class="place">${esc(e.place)}, ${esc(e.country)}</div></div>
-      <div class="tags">${st==="live"?'<span class="tag live">Pågår</span>':st==="future"?`<span class="tag">${when(e)}</span>`:""}
-        <span class="tag ${e.sport==="xc"?"xc":"bia"}">${SPORT[e.sport]}</span><span class="tag">${TYPE[e.type]}</span></div>
-      ${racesHtml(e, expanded.has(e))}
-      ${e.note?`<div class="warn">⚠ ${esc(e.note)}</div>`:""}
-    </div>`;
+  NOW=clock();
+  var evs=EVENTS.filter(function(e){
+    if(st.sport!=="all"&&e.s!==st.sport)return false;
+    if(st.type&&e.ty!==st.type)return false;
+    return true;
+  }).sort(function(a,b){return (a.d+" "+(a.t||"99:99")).localeCompare(b.d+" "+(b.t||"99:99"))});
+  if(!st.past){
+    var pastDays=[];
+    evs.forEach(function(e){if(e.d<NOW.date&&pastDays.indexOf(e.d)<0)pastDays.push(e.d)});
+    var keep=pastDays.slice(-3);
+    evs=evs.filter(function(e){return e.d>=NOW.date||keep.indexOf(e.d)>=0});
   }
-  root.innerHTML = html;
+  var days=[];
+  evs.forEach(function(e){var l=days[days.length-1];if(!l||l.d!==e.d){l={d:e.d,evs:[]};days.push(l)}l.evs.push(e)});
+  var out="",dividerDone=false;
+  days.forEach(function(day,i){
+    var allOver=day.evs.every(isOver);
+    if(!allOver&&!dividerDone&&i>0){out+='<div class="divider">Kommande</div>'}
+    if(!allOver)dividerDone=true;
+    out+='<section class="day"><div class="dayhead'+(day.d===NOW.date?" today":"")+(allOver?" pastday":"")+
+      '"><span class="d">'+dstr(day.d)+'</span><span class="rel">'+rel(day.d)+'</span></div>';
+    day.evs.forEach(function(e){
+      var over=isOver(e);
+      out+='<div class="ev '+e.s+(over?" over":"")+'"><div class="time">'+(e.t||"–")+'</div><div class="bar"></div><div>'+
+        '<div class="title">'+esc(e.n)+'</div><div class="meta"><span class="tag '+e.s+'">'+SPORT_NAME[e.s]+'</span>'+
+        (over?'<span class="tag done">✓ Avslutad</span>':'')+'<span>'+esc(e.w)+'</span>'+
+        (e.ty==="ch"?'<span class="tag ch">Mästerskap</span>':'')+
+        (e.unclear?'<span class="unclear" title="'+esc(e.note)+'">⚠ Oklara datum'+(e.note?" ("+esc(e.note)+")":"")+'</span>':'')+
+        '</div></div></div>';
+    });
+    out+='</section>';
+  });
+  document.getElementById("list").innerHTML=out||'<div class="empty">Inga tävlingar matchar filtret.</div>';
 }
 
-document.getElementById("filters").addEventListener("click", ev => {
-  const b = ev.target.closest("button"); if (!b) return;
-  if (b.id==="past"){ state.past=!state.past; b.setAttribute("aria-pressed", state.past); }
-  else { state[b.dataset.k]=b.dataset.v;
-    document.querySelectorAll(`button[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute("aria-pressed", x===b)); }
+document.getElementById("f").addEventListener("click",function(ev){
+  var b=ev.target.closest(".chip");if(!b)return;
+  if(b.id==="past"){st.past=!st.past;b.setAttribute("aria-pressed",st.past)}
+  else if(b.dataset.k==="sport"){st.sport=b.dataset.v;
+    document.querySelectorAll('[data-k="sport"]').forEach(function(x){x.setAttribute("aria-pressed",x===b)})}
+  else{var on=b.getAttribute("aria-pressed")==="true";
+    document.querySelectorAll('[data-k="type"]').forEach(function(x){x.setAttribute("aria-pressed","false")});
+    st.type=on?null:b.dataset.v;if(!on)b.setAttribute("aria-pressed","true")}
   render();
 });
-document.getElementById("upd").textContent = window.UPDATED;
-renderNext(); render();
+
+document.getElementById("upd").textContent=window.UPDATED;
+var notes=window.RACE_NOTES||{};
+document.getElementById("notes").innerHTML=["biathlon","xc"].filter(function(k){return notes[k]}).map(function(k){
+  return "<p><strong>"+SPORT_NAME[SPORT_MAP[k]]+":</strong> "+esc(notes[k])+"</p>"}).join("");
+render();
+setInterval(render,60000); // finished state follows the clock
+})();
 </script>
 </body>
 </html>
