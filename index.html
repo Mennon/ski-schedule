@@ -67,7 +67,7 @@ footer a{color:var(--xc)}
 <body>
 <div class="wrap">
   <h1>Skidkalendern 2026/27</h1>
-  <p class="sub">Alla tävlingar i den ordning du ser dem. Senaste tre avslutade tävlingsdagarna visas överst för omtittning. Svensk tid.</p>
+  <p class="sub">Alla tävlingar i den ordning du ser dem. Senaste två avslutade tävlingsdagarna visas överst för omtittning. Svensk tid.</p>
 
   <div class="filters" id="f">
     <button class="chip" data-k="sport" data-v="all" aria-pressed="true">Alla sporter</button>
@@ -153,7 +153,7 @@ function render(){
   if(!st.past){
     var pastDays=[];
     evs.forEach(function(e){if(e.d<NOW.date&&pastDays.indexOf(e.d)<0)pastDays.push(e.d)});
-    var keep=pastDays.slice(-3);
+    var keep=pastDays.slice(-2);
     evs=evs.filter(function(e){return e.d>=NOW.date||keep.indexOf(e.d)>=0});
   }
   var days=[];
