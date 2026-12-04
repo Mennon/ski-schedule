@@ -1,0 +1,30 @@
+name: Update biathlon races
+on:
+  schedule:
+    - cron: "0 5 * * *" # daily, 05:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: update-biathlon
+  cancel-in-progress: true
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - run: python tools/update_biathlon.py
+      # Opens or updates one PR on the branch below; nothing happens if data.js is unchanged.
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/update-biathlon
+          commit-message: Update biathlon races from IBU
+          title: Update biathlon races from IBU
+          body: Start times fetched from biathlonresults.com by `tools/update_biathlon.py`. Check the diff before merging.
+          add-paths: data.js
+          delete-branch: true
