@@ -4,8 +4,8 @@ Statisk sida (ingen build). Tävlingarna ligger i `data.js` – redigera där.
 
 ## Publicera på GitHub Pages
 1. Skapa ett repo och pusha innehållet i den här mappen till `master`.
-2. Repo → Settings → Pages → Source: **GitHub Actions**.
-3. Workflowen `.github/workflows/pages.yml` publicerar vid varje push.
+2. Repo → Settings → Pages → Source: **Deploy from a branch**, branch `master`, mapp `/ (root)`.
+3. GitHub publicerar sidan vid varje push till `master`.
 
 ## Lokalt
 Öppna `index.html` i webbläsaren.
