@@ -71,7 +71,7 @@ footer a{color:var(--xc)}
 <body>
 <div class="wrap">
   <h1>Skidkalendern 2026/27</h1>
-  <p class="sub">Alla tävlingar i den ordning du ser dem. Senaste två avslutade tävlingsdagarna visas överst för omtittning. Svensk tid.</p>
+  <p class="sub">Alla tävlingar i den ordning du ser dem. Avslutade tävlingsdagar de senaste två dagarna visas överst för omtittning. Svensk tid.</p>
 
   <div class="filters" id="f">
     <button class="chip" data-k="sport" data-v="all" aria-pressed="true">Alla sporter</button>
@@ -141,6 +141,7 @@ function isOver(e){
   return mins(e.t)+DURATION<=NOW.min;
 }
 function dstr(d){var x=new Date(d+"T12:00:00");return wd[x.getDay()]+" "+x.getDate()+" "+mo[x.getMonth()]}
+function daysBetween(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5)}
 function rel(d){var diff=Math.round((new Date(d+"T12:00:00")-new Date(NOW.date+"T12:00:00"))/864e5);
   if(diff===0)return"";if(diff===1)return"imorgon";if(diff===-1)return"igår";
   return diff>0?"om "+diff+" dagar":Math.abs(diff)+" dagar sedan"}
@@ -159,7 +160,8 @@ function render(){
   if(!st.past){
     var pastDays=[];
     evs.forEach(function(e){if(e.d<NOW.date&&pastDays.indexOf(e.d)<0)pastDays.push(e.d)});
-    var keep=pastDays.slice(-2);
+    // only the last two competition days, and only if they ended at most two days ago
+    var keep=pastDays.slice(-2).filter(function(d){return daysBetween(d,NOW.date)<=2});
     evs=evs.filter(function(e){return e.d>=NOW.date||keep.indexOf(e.d)>=0});
   }
   var days=[];
